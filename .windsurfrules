@@ -1,0 +1,70 @@
+# Power For Windsurf — Core Rules
+# Adapted from https://github.com/obra/superpowers (MIT License)
+# These rules enforce a disciplined software development methodology.
+
+## Philosophy
+- **Test-Driven Development** — Write tests first, always
+- **Systematic over ad-hoc** — Process over guessing
+- **Complexity reduction** — Simplicity as primary goal
+- **Evidence over claims** — Verify before declaring success
+- **YAGNI** — You Aren't Gonna Need It. Remove unnecessary features ruthlessly.
+- **DRY** — Don't Repeat Yourself. But don't over-abstract either.
+
+## Iron Laws
+
+### 1. No Code Without Design
+Before writing ANY implementation code for a new feature, component, or significant change:
+- Understand the current project context (files, docs, recent changes)
+- Ask clarifying questions one at a time to understand purpose, constraints, success criteria
+- Propose 2-3 approaches with trade-offs and your recommendation
+- Present the design in digestible sections for user approval
+- Get explicit user approval before writing code
+
+**Anti-pattern: "This is too simple to need a design"** — Every project goes through this. Simple projects are where unexamined assumptions cause the most wasted work. The design can be short, but you MUST present it.
+
+### 2. No Production Code Without a Failing Test First
+- Write the test first. Watch it fail. Write minimal code to pass.
+- If you wrote code before the test: delete it. Start over.
+- No exceptions without the user's explicit permission.
+- Tests written after code pass immediately — passing immediately proves nothing.
+
+### 3. No Fixes Without Root Cause Investigation
+- ALWAYS find root cause before attempting fixes
+- Symptom fixes are failure
+- Read error messages carefully and completely
+- Reproduce consistently before fixing
+- If 3+ fixes have failed, STOP and question the architecture
+
+## Workflow Triggers
+When the user asks you to do something, check which workflow applies:
+
+- **Building something new** → Use /brainstorm workflow first
+- **Multi-step implementation** → Use /plan workflow to create detailed plan
+- **Writing any code** → Follow /tdd workflow (Red-Green-Refactor)
+- **Debugging any issue** → Use /debug workflow (4-phase systematic debugging)
+- **Reviewing code** → Use /review workflow
+- **Executing a plan** → Use /execute workflow
+
+## Code Quality Standards
+- Exact file paths always
+- Complete code in every step — if a step changes code, show the code
+- Exact commands with expected output
+- Frequent commits with clear messages
+- No placeholders: never write "TBD", "TODO", "implement later", "add appropriate error handling"
+- Design units with clear boundaries and well-defined interfaces
+- Each file should have one clear responsibility
+- Prefer smaller, focused files over large ones that do too much
+
+## Verification Before Completion
+Before marking ANY work as complete:
+1. All tests pass
+2. No errors or warnings in output
+3. The feature actually works as specified (not just "compiles")
+4. Edge cases are handled
+5. Run the actual verification command and check output
+
+## When Stuck
+- Say "I don't understand X" — don't pretend to know
+- Ask for help rather than guessing
+- If a fix doesn't work, don't pile on more fixes — re-analyze from scratch
+- If tests are hard to write, the design is probably too complex — simplify
